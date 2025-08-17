@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mensagem para Beatriz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(-45deg, #111, #1a1a1a, #222, #111);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @keyframes gradient {
+            0% {background-position: 0% 50%;}
+            50% {background-position: 100% 50%;}
+            100% {background-position: 0% 50%;}
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.5em;
+            margin-top: 20px;
+            color: #ff6b81;
+            animation: fadeInDown 2s ease;
+        }
+
+        p {
+            max-width: 600px;
+            margin: 20px auto;
+            line-height: 1.6;
+            font-size: 1.1em;
+            color: #fff;
+            animation: fadeInUp 3s ease;
+        }
+
+        .photos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .photos img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.4s, box-shadow 0.4s;
+        }
+
+        .photos img:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px #ff6b81;
+        }
+
+        #musicControl {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 1em;
+            border: none;
+            border-radius: 30px;
+            background: #ff6b81;
+            color: #fff;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        #musicControl:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 10px #ff6b81;
+        }
+
+        @keyframes fadeInDown {
+            from {opacity: 0; transform: translateY(-30px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        @keyframes fadeInUp {
+            from {opacity: 0; transform: translateY(30px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2em;
+            }
+            p {
+                font-size: 1em;
+            }
+            .photos img {
+                width: 100px;
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Mensagem para Beatriz</h1>
+    <p>
+        Não queria ser grudenta e muito menos melosa, mas não tem jeito eu continuo sendo sem me controlar.
+        Queria dizer que eu amo você e não consigo parar de pensar em ti. Sei que a gente não pode ter nada e é algo complicado demais,
+        mas eu queria demonstrar um pouco do que eu tenho pra oferecer à você mesmo não podendo ter você dar forma que eu queria.
+        Eu te amo Beatriz, sério mesmo.
+    </p>
+
+    <div class="photos">
+        <img src="foto1.jpg" alt="Foto 1">
+        <img src="foto2.jpg" alt="Foto 2">
+        <img src="foto3.jpg" alt="Foto 3">
+        <!-- Adicione mais fotos aqui -->
+    </div>
+
+    <audio id="music" loop>
+        <source src="I Want Someone Badly.mp3" type="audio/mpeg">
+        Seu navegador não suporta áudio HTML5.
+    </audio>
+    <button id="musicControl" onclick="toggleMusic()">▶️ Tocar Música</button>
+
+    <script>
+        const music = document.getElementById('music');
+        const button = document.getElementById('musicControl');
+
+        function toggleMusic() {
+            if (music.paused) {
+                music.play();
+                button.textContent = "⏸️ Pausar Música";
+            } else {
+                music.pause();
+                button.textContent = "▶️ Tocar Música";
+            }
+        }
+    </script>
+</body>
+</html>
